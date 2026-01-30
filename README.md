@@ -2,11 +2,11 @@
 
 ## Overview
 
-This project implements a **defensive validation pipeline** for OCR-scanned real-estate deeds.
+This script implements a **defensive validation pipeline** for OCR-scanned real-estate deeds.
 
 At Propy’s scale, an LLM **cannot be trusted to be correct**. If an AI hallucinates or “fixes” a number on a deed, the system could accidentally record a **fraudulent transaction on-chain**.
 
-This project demonstrates how to:
+This script demonstrates how to:
 
 * use an LLM **only where it is strong** (fuzzy extraction from messy OCR), and
 * rely exclusively on **deterministic code** for anything that affects correctness, money, or acceptance.
