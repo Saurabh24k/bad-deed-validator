@@ -171,9 +171,9 @@ This allows a reviewer to understand *why* a deed failed **without reading the c
 
 ---
 
-## Demonstrated Behavior (Proof, Not Claims)
+## Demonstrated Behavior
 
-### Case 1 — Impossible date order (REJECTED)
+### Case 1 — Impossible date order
 
 ```bash
 python -m src.bad_deed_validator --verbose
@@ -190,7 +190,7 @@ This proves date logic is **deterministic and fail-closed**.
 
 ---
 
-### Case 2 — Dates fixed, money mismatch (REJECTED)
+### Case 2 — Dates fixed, money mismatch
 
 ```bash
 python - <<'PY'
@@ -212,7 +212,7 @@ This proves numeric reconciliation is **code-enforced**, not guessed.
 
 ---
 
-### Case 3 — Dates + money fixed (ACCEPTED)
+### Case 3 — Dates and money fixed
 
 ```bash
 python - <<'PY'
@@ -230,7 +230,7 @@ print(res.deed)
 PY
 ```
 
-Output (trimmed):
+Output:
 
 ```
 True
@@ -249,7 +249,7 @@ This proves the system **accepts clean data without resistance**.
 
 ## Testing Strategy
 
-### Deterministic tests (always run)
+### Deterministic tests
 
 ```bash
 pytest -q
@@ -287,13 +287,13 @@ They do **not** rely on LLM behavior.
 pip install -r requirements.txt
 ```
 
-### Run validator (with audit trail)
+### Run validator
 
 ```bash
 python -m src.bad_deed_validator --verbose
 ```
 
-### Disable fallback extraction (strict mode)
+### Disable fallback extraction
 
 ```bash
 python -m src.bad_deed_validator --no-fallback
