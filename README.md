@@ -33,7 +33,7 @@ OCR Text
    │
    ├─ Date logic checks
    ├─ Money consistency checks
-   ├─ County normalization + lookup
+   ├─ County normalization and lookup
    │
    ▼
 [ ACCEPT / REJECT ]
@@ -43,7 +43,7 @@ The system is **fail-closed**: if *anything* is ambiguous, inconsistent, or unve
 
 ---
 
-## Design Decisions (Intentional & Explicit)
+## Design Decisions
 
 ### 1. LLM is used only for extraction
 
@@ -71,7 +71,7 @@ the pipeline **fails closed**, or (optionally) falls back to a deterministic par
 
 All acceptance logic is **pure Python**, not AI-driven.
 
-#### Date logic (hard failure)
+#### Date logic
 
 Rule:
 
@@ -85,7 +85,7 @@ This is checked using strict `datetime.date` comparisons.
 
 ---
 
-#### Money logic (hard failure)
+#### Money logic
 
 Rule:
 
@@ -124,7 +124,7 @@ This separation ensures:
 
 ---
 
-### 4. County enrichment is rule-based and data-driven (not hardcoded)
+### 4. County enrichment is rule-based and data-driven
 
 The OCR may say:
 
@@ -140,7 +140,7 @@ Santa Clara
 
 Approach:
 
-* Pattern-based normalization (rules, not one-off mappings)
+* Pattern-based normalization
 * Fuzzy matching using `rapidfuzz`
 * Confidence threshold enforced
 * Full candidate visibility in verbose mode
